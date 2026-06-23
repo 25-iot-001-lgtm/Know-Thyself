@@ -1,0 +1,1108 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --cream: #F7F3EE;
+  --cream-dark: #EDE7DC;
+  --blue: #7A9BB5;
+  --blue-light: #B8CFDE;
+  --blue-deep: #4A7A9B;
+  --ink: #2C3E50;
+  --ink-light: #5D7285;
+}
+
+/* the 16 type colors, in a fixed sequence — this is the site's signature spectrum,
+   used as a recurring motif (nav rule, hero, dividers). Colors are applied inline
+   via script.js from the single typeColors source of truth. */
+.spectrum-band {
+  display: flex;
+  width: 100%;
+  height: 5px;
+}
+.spectrum-band span {
+  flex: 1;
+  height: 100%;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(247, 243, 238, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav .spectrum-band {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 3px;
+}
+
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--blue-deep);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  transition: color 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active { color: var(--blue-deep); }
+
+/* FOOTER */
+footer {
+  margin-top: auto;
+  padding: 1.5rem;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  border-top: 1px solid var(--blue-light);
+}
+
+/* POETRY BLOCK */
+.poetry-block {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.poetry-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-light);
+  line-height: 1.7;
+}
+
+.poetry-response {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  color: var(--blue);
+  margin-top: 0.4rem;
+}
+
+.poetry-author {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  color: var(--ink-light);
+  margin-top: 0.5rem;
+  opacity: 0.7;
+}
+
+/* BLURRED BG CIRCLES */
+.bg-circle {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-circle-1 {
+  width: 520px; height: 520px;
+  background: var(--blue-light);
+  top: -140px; right: -160px;
+}
+
+.bg-circle-2 {
+  width: 420px; height: 420px;
+  background: var(--cream-dark);
+  bottom: -60px; left: -140px;
+}
+
+.bg-circle-3 {
+  width: 320px; height: 320px;
+  background: #26A69A;
+  opacity: 0.12;
+  top: 45%; right: -100px;
+}
+
+/* PAGE WRAPPER */
+.page-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 56px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 2rem;
+  border-radius: 999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.25s;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--blue-deep);
+  color: white;
+}
+
+.btn-primary:hover { background: var(--blue); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--blue);
+  color: var(--blue-deep);
+}
+
+.btn-outline:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+/* ===================== INDEX PAGE ===================== */
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  min-height: calc(100vh - 56px);
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.hero-spectrum {
+  width: min(420px, 80vw);
+  margin: 0 auto 1.6rem;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(44, 62, 80, 0.18);
+}
+.hero-spectrum .spectrum-band { height: 8px; }
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--blue-deep);
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-light);
+  max-width: 480px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+
+.hero-poetry {
+  max-width: 580px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 4px 12px 12px 4px;
+  padding: 1.7rem 2.4rem;
+  margin-bottom: 2.5rem;
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(to bottom, #5C6BC0, #26A69A, #FF7043);
+  border-image-slice: 1;
+}
+
+/* ===================== QUIZ PAGE ===================== */
+.quiz-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem 3rem;
+}
+
+.quiz-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  max-width: 640px;
+  width: 100%;
+  box-shadow: 0 4px 30px rgba(74, 122, 155, 0.08);
+  border: 1px solid var(--blue-light);
+}
+
+.quiz-poetry {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.progress-bar-wrap {
+  background: var(--cream-dark);
+  border-radius: 999px;
+  height: 4px;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.quiz-counter {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 1.8rem;
+}
+
+.quiz-question {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 1.8rem;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.quiz-option {
+  padding: 0.9rem 1.2rem;
+  border: 1.5px solid var(--cream-dark);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--cream);
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.quiz-option:hover {
+  border-color: var(--blue);
+  background: rgba(184, 207, 222, 0.2);
+}
+
+.quiz-option.selected {
+  border-color: var(--blue-deep);
+  background: rgba(74, 122, 155, 0.1);
+  color: var(--blue-deep);
+}
+
+/* ===================== RESULT PAGE ===================== */
+.result-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+}
+.result-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 25%, var(--type-glow, var(--blue-light)) 0%, transparent 55%);
+  opacity: 0.18;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.result-type-badge {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.result-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.result-tagline {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.result-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.trait-tag {
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: var(--cream-dark);
+  color: var(--ink-light);
+}
+
+.result-description {
+  max-width: 540px;
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--ink-light);
+  margin-bottom: 1.5rem;
+}
+
+.result-famous {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  margin-bottom: 2rem;
+}
+
+.result-famous span {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.result-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.result-poetry {
+  background: rgba(184, 207, 222, 0.12);
+  border: 1px solid var(--blue-light);
+  border-radius: 12px;
+  padding: 1.2rem 2rem;
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+/* ===================== EXPLORER PAGE ===================== */
+.explorer-wrap {
+  padding: 5rem 2rem 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.explorer-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.types-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.type-card {
+  border-radius: 12px;
+  padding: 1.2rem 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+  color: white;
+}
+
+.type-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.type-card-code {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.type-card-name {
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 62, 80, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--cream);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--ink-light);
+}
+
+.modal-type-code {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.modal-type-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--ink-light);
+  margin-bottom: 0.3rem;
+}
+
+.modal-tagline {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.modal-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.modal-desc {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--ink-light);
+  margin-bottom: 0.8rem;
+}
+
+.modal-famous {
+  font-size: 0.78rem;
+  color: var(--ink-light);
+}
+
+/* ===================== COMPATIBILITY PAGE ===================== */
+.compat-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5rem 2rem 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.compat-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.compat-poetry {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-light);
+  line-height: 2;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.compat-row-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 0.8rem;
+  align-self: flex-start;
+}
+
+.compat-circles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+.type-circle {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
+  max-width: 52px;
+  max-height: 52px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 3px solid transparent;
+  box-sizing: border-box;
+  user-select: none;
+  position: relative;
+  opacity: 0;
+  animation: circlePop 0.4s ease forwards;
+}
+
+.type-circle:hover { transform: scale(1.12); box-shadow: 0 6px 16px rgba(44, 62, 80, 0.25); }
+.type-circle.selected {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--ink), 0 6px 18px rgba(44, 62, 80, 0.3);
+  transform: scale(1.08);
+}
+
+@keyframes circlePop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* connecting line + result reveal */
+.compat-link-line {
+  width: 2px;
+  height: 28px;
+  background: linear-gradient(to bottom, var(--blue), var(--blue-deep));
+  margin: -0.4rem auto 0.6rem;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s ease;
+}
+.compat-link-line.active { transform: scaleY(1); }
+
+.compat-result-box {
+  background: white;
+  border: 1px solid var(--blue-light);
+  border-radius: 14px;
+  padding: 2rem;
+  width: 100%;
+  display: none;
+  margin-top: 1.5rem;
+  opacity: 0;
+  transform: translateY(16px);
+}
+.compat-result-box.visible {
+  display: block;
+  animation: compatRise 0.5s ease forwards;
+}
+@keyframes compatRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.compat-pair-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.compat-dynamic {
+  font-size: 0.9rem;
+  color: var(--blue-deep);
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+}
+
+.compat-section-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 0.4rem;
+}
+
+.compat-text {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--ink-light);
+  margin-bottom: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.7rem; }
+  .hero-title { font-size: 2.8rem; }
+  .types-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .type-circle {
+    width: 42px; height: 42px;
+    min-width: 42px; min-height: 42px;
+    max-width: 42px; max-height: 42px;
+    font-size: 0.62rem;
+  }
+}
+
+/* =====================================================
+   PAGE LOAD MOTION
+===================================================== */
+.page-content {
+  animation: pageFadeIn 0.55s ease both;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* hero poetry + cta staggered entrance */
+.hero-spectrum, .hero-eyebrow, .hero-title, .hero-subtitle, .hero-poetry, .hero .btn {
+  opacity: 0;
+  animation: heroRise 0.6s ease forwards;
+}
+.hero-spectrum { animation-delay: 0s; }
+.hero-eyebrow  { animation-delay: 0.12s; }
+.hero-title    { animation-delay: 0.22s; }
+.hero-subtitle { animation-delay: 0.34s; }
+.hero-poetry   { animation-delay: 0.46s; }
+.hero .btn     { animation-delay: 0.58s; }
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* floating bg circles drift */
+.bg-circle-1 { animation: drift1 14s ease-in-out infinite; }
+.bg-circle-2 { animation: drift2 16s ease-in-out infinite; }
+.bg-circle-3 { animation: drift3 20s ease-in-out infinite; }
+
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-25px, 30px); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(20px, -25px); }
+}
+@keyframes drift3 {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(-18px, -28px); }
+}
+
+/* =====================================================
+   QUIZ TRANSITIONS
+===================================================== */
+.quiz-card { position: relative; overflow: hidden; }
+
+.quiz-question-block {
+  opacity: 1;
+}
+.quiz-question-block.slide-in {
+  animation: qSlideIn 0.35s ease both;
+}
+.quiz-question-block.slide-out {
+  animation: qSlideOut 0.25s ease both;
+}
+@keyframes qSlideIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes qSlideOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-24px); }
+}
+
+.quiz-option {
+  position: relative;
+  overflow: hidden;
+}
+.quiz-option.selected {
+  animation: optionConfirm 0.3s ease;
+}
+@keyframes optionConfirm {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+/* =====================================================
+   RESULT PAGE — REVEAL + SPARKLE + CHARACTER
+===================================================== */
+.result-type-badge {
+  opacity: 0;
+  animation: badgeReveal 0.7s cubic-bezier(.2,.9,.3,1.2) forwards;
+  animation-delay: 0.1s;
+  position: relative;
+}
+@keyframes badgeReveal {
+  0%   { opacity: 0; transform: scale(0.5); filter: blur(6px); }
+  60%  { opacity: 1; transform: scale(1.08); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.result-name, .result-tagline, .result-character, .result-traits, .result-description, .result-famous, .result-actions {
+  opacity: 0;
+  animation: resultFade 0.5s ease forwards;
+}
+.result-character  { animation-delay: 0.25s; }
+.result-name        { animation-delay: 0.35s; }
+.result-tagline     { animation-delay: 0.45s; }
+.result-traits      { animation-delay: 0.55s; }
+.result-description { animation-delay: 0.65s; }
+.result-famous      { animation-delay: 0.75s; }
+.result-actions      { animation-delay: 0.85s; }
+
+@keyframes resultFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.trait-tag {
+  display: inline-block;
+  opacity: 0;
+  animation: trait-pop 0.4s ease forwards;
+}
+.result-traits .trait-tag:nth-child(1) { animation-delay: 0.6s; }
+.result-traits .trait-tag:nth-child(2) { animation-delay: 0.68s; }
+.result-traits .trait-tag:nth-child(3) { animation-delay: 0.76s; }
+.result-traits .trait-tag:nth-child(4) { animation-delay: 0.84s; }
+.result-traits .trait-tag:nth-child(5) { animation-delay: 0.92s; }
+@keyframes trait-pop {
+  from { opacity: 0; transform: scale(0.6) translateY(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* sparkle burst behind badge */
+.sparkle-burst {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  z-index: -1;
+}
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spark-color, var(--blue));
+  opacity: 0;
+  animation: sparkleFly 0.9s ease-out forwards;
+  animation-delay: 0.3s;
+}
+@keyframes sparkleFly {
+  0%   { opacity: 1; transform: translate(0,0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(0.2); }
+}
+
+/* result character */
+.result-character {
+  margin: 0.5rem auto 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 100px;
+  overflow: visible;
+}
+
+/* =====================================================
+   EXPLORER — SHIMMER + STAGGER + CHARACTER
+===================================================== */
+.type-card {
+  opacity: 0;
+  animation: cardStagger 0.45s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+.type-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.type-card:hover::after { left: 125%; }
+
+@keyframes cardStagger {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.type-card-figure {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+  height: 44px;
+  align-items: flex-end;
+  overflow: visible;
+}
+
+.modal-overlay.open .modal {
+  animation: modalPop 0.3s cubic-bezier(.2,.85,.3,1.2) forwards;
+}
+@keyframes modalPop {
+  0%   { transform: translateY(20px) scale(0.96); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.modal-figure {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  height: 90px;
+  align-items: flex-end;
+  overflow: visible;
+}
+
+/* =====================================================
+   COLOR — type glow touches across the site
+===================================================== */
+.result-type-badge { text-shadow: 0 0 30px currentColor; }
+
+.result-traits .trait-tag,
+.modal-traits .trait-tag {
+  border: 1px solid currentColor;
+  transition: transform 0.2s;
+}
+.result-traits .trait-tag:hover,
+.modal-traits .trait-tag:hover { transform: translateY(-2px); }
+
+.type-card-code { text-shadow: 0 1px 12px rgba(0,0,0,0.18); }
+
+.hero-poetry { position: relative; }
+.hero-poetry::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  background: linear-gradient(135deg, var(--blue-light), transparent 60%);
+  opacity: 0.3;
+  z-index: -1;
+}
+
+/* =====================================================
+   16 CSS-ILLUSTRATED CHARACTERS
+   Pure CSS, one figure per type, built from shapes only.
+===================================================== */
+.char {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: inline-block;
+}
+.char-lg {
+  width: 64px;
+  height: 64px;
+  transform: scale(1.6);
+  transform-origin: center bottom;
+}
+
+.char-head {
+  position: absolute;
+  border-radius: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.char-body {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 40% 40% 50% 50%;
+}
+.char-acc {
+  position: absolute;
+}
+
+/* INTJ — cloaked strategist, single star */
+.char-INTJ .char-body { width: 26px; height: 22px; bottom: 0; background: #44508f; }
+.char-INTJ .char-head { width: 16px; height: 16px; top: 2px; background: #5C6BC0; }
+.char-INTJ .char-acc.star {
+  width: 6px; height: 6px; top: -2px; left: 50%; background: #fff;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* INTP — round glasses thinker */
+.char-INTP .char-body { width: 24px; height: 20px; bottom: 0; background: #5c6bc0; }
+.char-INTP .char-head { width: 17px; height: 17px; top: 1px; background: #7986CB; }
+.char-INTP .char-acc.glasses {
+  width: 13px; height: 5px; top: 8px; left: 50%; transform: translateX(-50%);
+  border: 1.5px solid #2C3E50; border-radius: 50%; background: transparent;
+  box-shadow: 8px 0 0 -1.5px #2C3E50, 8px 0 0 0px transparent;
+}
+
+/* ENTJ — commanding triangle posture */
+.char-ENTJ .char-body { width: 28px; height: 22px; bottom: 0; background: #2c3a8f; clip-path: polygon(20% 100%, 80% 100%, 100% 0, 0 0); }
+.char-ENTJ .char-head { width: 16px; height: 16px; top: 1px; background: #3F51B5; }
+
+/* ENTP — chaotic spark scientist */
+.char-ENTP .char-body { width: 24px; height: 20px; bottom: 0; background: #6a3fa0; }
+.char-ENTP .char-head { width: 17px; height: 17px; top: 0px; background: #7E57C2; }
+.char-ENTP .char-acc.bolt {
+  width: 8px; height: 12px; top: -4px; left: 60%; background: #FFD54F;
+  clip-path: polygon(60% 0%, 0% 60%, 40% 60%, 20% 100%, 100% 35%, 55% 35%);
+}
+
+/* INFJ — cloaked figure with stars */
+.char-INFJ .char-body { width: 25px; height: 23px; bottom: 0; background: #1c7d72; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.char-INFJ .char-head { width: 15px; height: 15px; top: 2px; background: #26A69A; }
+.char-INFJ .char-acc.dot1 { width: 3px; height: 3px; border-radius: 50%; background: #fff; top: 6px; left: 4px; opacity: 0.8; }
+.char-INFJ .char-acc.dot2 { width: 2px; height: 2px; border-radius: 50%; background: #fff; top: 14px; left: 30px; opacity: 0.6; }
+
+/* INFP — dreamy figure with a floating petal */
+.char-INFP .char-body { width: 24px; height: 21px; bottom: 0; background: #2d8f86; }
+.char-INFP .char-head { width: 16px; height: 16px; top: 1px; background: #4DB6AC; }
+.char-INFP .char-acc.petal {
+  width: 8px; height: 10px; top: -3px; left: 4px; background: #80CBC4;
+  border-radius: 60% 0 60% 0; transform: rotate(15deg);
+}
+
+/* ENFJ — warm guide, open arms (trapezoid body) */
+.char-ENFJ .char-body { width: 28px; height: 20px; bottom: 0; background: #00695c; clip-path: polygon(30% 0,70% 0,100% 100%,0 100%); }
+.char-ENFJ .char-head { width: 16px; height: 16px; top: 1px; background: #00897B; }
+
+/* ENFP — bursting joyful figure with confetti dots */
+.char-ENFP .char-body { width: 24px; height: 20px; bottom: 0; background: #1798a8; }
+.char-ENFP .char-head { width: 16px; height: 16px; top: 0; background: #26C6DA; }
+.char-ENFP .char-acc.c1 { width: 3px; height: 3px; border-radius: 50%; background: #FFD54F; top: -4px; left: -2px; }
+.char-ENFP .char-acc.c2 { width: 3px; height: 3px; border-radius: 50%; background: #FF7043; top: 0px; left: 33px; }
+.char-ENFP .char-acc.c3 { width: 2px; height: 2px; border-radius: 50%; background: #fff; top: -6px; left: 20px; }
+
+/* ISTJ — square, structured, reliable */
+.char-ISTJ .char-body { width: 24px; height: 22px; bottom: 0; background: #5a6b75; border-radius: 6px; }
+.char-ISTJ .char-head { width: 16px; height: 16px; top: 2px; background: #78909C; border-radius: 6px; }
+
+/* ISFJ — gentle rounded shield shape */
+.char-ISFJ .char-body { width: 24px; height: 22px; bottom: 0; background: #6e828c; border-radius: 30% 30% 50% 50%; }
+.char-ISFJ .char-head { width: 16px; height: 16px; top: 2px; background: #90A4AE; }
+.char-ISFJ .char-acc.heart {
+  width: 6px; height: 6px; top: 8px; left: 50%; transform: translateX(-50%) rotate(45deg);
+  background: #fff; opacity: 0.6; border-radius: 2px 8px 2px 2px;
+}
+
+/* ESTJ — strong rectangular posture, badge */
+.char-ESTJ .char-body { width: 26px; height: 22px; bottom: 0; background: #3c4f58; border-radius: 4px; }
+.char-ESTJ .char-head { width: 16px; height: 16px; top: 1px; background: #546E7A; border-radius: 4px; }
+.char-ESTJ .char-acc.badge { width: 5px; height: 5px; border-radius: 50%; background: #FFD54F; top: 16px; left: 50%; transform: translateX(-50%); }
+
+/* ESFJ — soft caretaker with open collar */
+.char-ESFJ .char-body { width: 26px; height: 20px; bottom: 0; background: #5fb0a6; clip-path: polygon(20% 0,80% 0,100% 100%,0 100%); }
+.char-ESFJ .char-head { width: 16px; height: 16px; top: 1px; background: #80CBC4; }
+
+/* ISTP — cool toolbelt figure */
+.char-ISTP .char-body { width: 24px; height: 20px; bottom: 0; background: #6d5247; }
+.char-ISTP .char-head { width: 16px; height: 16px; top: 1px; background: #8D6E63; }
+.char-ISTP .char-acc.tool { width: 10px; height: 2px; background: #2C3E50; top: 15px; left: 50%; transform: translateX(-50%); border-radius: 2px; }
+
+/* ISFP — gentle artist with paint dot */
+.char-ISFP .char-body { width: 24px; height: 20px; bottom: 0; background: #7c655a; }
+.char-ISFP .char-head { width: 16px; height: 16px; top: 1px; background: #A1887F; }
+.char-ISFP .char-acc.paint { width: 5px; height: 5px; border-radius: 50%; background: #FF7043; top: -2px; left: 26px; }
+
+/* ESTP — bold action figure, lightning posture */
+.char-ESTP .char-body { width: 24px; height: 22px; bottom: 0; background: #d35400; clip-path: polygon(0 0, 70% 0, 100% 50%, 70% 100%, 0 100%); }
+.char-ESTP .char-head { width: 16px; height: 16px; top: 1px; background: #FF7043; }
+
+/* ESFP — playful star-bright figure */
+.char-ESFP .char-body { width: 24px; height: 20px; bottom: 0; background: #e08e1d; }
+.char-ESFP .char-head { width: 16px; height: 16px; top: 0; background: #FFA726; }
+.char-ESFP .char-acc.sparkle1 { width: 4px; height: 4px; top: -5px; left: 2px; background: #fff;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); opacity: 0.85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .char-acc, .char-head, .char-body { animation: none !important; }
+}
